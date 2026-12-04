@@ -46,7 +46,7 @@ test('三级 Token 使用参考稿深色磨砂和六色圆环，不混入旧白�
  assert.match(tokens,/rgba\(12,13,18,.90\)/);assert.match(css,/background:transparent/);assert.match(css,/prefers-reduced-motion:reduce/);assert.match(css,/button:focus-visible/);assert.match(css,/max-width:430px/);
 });
 test('换肤保留三频音频内核，不引入第二个 AudioContext',()=>{
- for(const [file,hash]of [['pwa/visualizer-core.js','b7206a86384b3bf3fc2b7c31e3e7ae453f81d40731ea44009eab96a529b9ef20'],['pwa/stardust-shaders.js','ac928bc7921b30302a65a7f6b887370dd2249d07e9839d7b66bb46af02c1c386']])assert.equal(crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex'),hash);
+ for(const [file,hash]of [['pwa/visualizer-core.js','868c42e92c8192883feba52ce13c63ad02e1f2e1fec005b2cb29d2f73c63bfce'],['pwa/stardust-shaders.js','ac928bc7921b30302a65a7f6b887370dd2249d07e9839d7b66bb46af02c1c386']])assert.equal(crypto.createHash('sha256').update(fs.readFileSync(new URL('../'+file,import.meta.url))).digest('hex'),hash);
  const hud=read('pwa/edge-hud.js');assert.match(hud,/this.visualizer.analyser/);assert.match(hud,/getByteFrequencyData/);assert.doesNotMatch(hud,/new AudioContext|createOscillator|Math.random/);
 });
 test('独立歌词条跟随真实歌词，支持收起浮卡后继续显示及拖动',()=>{

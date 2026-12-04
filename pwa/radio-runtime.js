@@ -416,7 +416,16 @@ setupVoiceInput({button:document.getElementById('btn-mic'),onText:sendChat,statu
 const heardSpeech=new Set();
 let speechTrace=null,audioReceived=false;
 function reportAudio(stage){if(speechTrace)fetch('/api/perf/audio',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({traceId:speechTrace,stage})}).catch(()=>{})}
-const speechQueue=new SpeechQueue(payload=>playTtsOnDemand(payload.audioUrl,{switchAfterFinish:payload.segue==='switch_after_tts',pendingTrack:payload.pendingTrack||null,fromQueue:true,traceId:payload.traceId,queueId:payload.id}));
+// Warm the next speech segments while the current one plays. The server hands out
+// short-lived stream ids, so an early request also starts synthesis on the server; a
+// failed warm is silent because playback itself surfaces a real error.
+const warmSpeech=(payload)=>{
+  if(!payload?.audioUrl)return;
+  try{
+    if(/^\/api\/tts\/stream\?/.test(payload.audioUrl))fetch(payload.audioUrl,{method:'GET',cache:'force-cache'}).then(r=>{if(r.body)r.body.cancel().catch(()=>{})}).catch(()=>{});
+  }catch{}
+};
+const speechQueue=new SpeechQueue(payload=>playTtsOnDemand(payload.audioUrl,{switchAfterFinish:payload.segue==='switch_after_tts',pendingTrack:payload.pendingTrack||null,fromQueue:true,traceId:payload.traceId,queueId:payload.id}),{prefetch:2,warm:warmSpeech});
 ttsAudio.addEventListener('loadeddata',()=>{if(!audioReceived){audioReceived=true;reportAudio('received')}});
 ttsAudio.addEventListener('playing',()=>{isTtsSpeaking=true;applyMusicVolume();reportAudio('playing')});
 function dispatchSpeech(payload){if(quietRadio||!payload?.audioUrl)return;const key=payload.id||payload.audioUrl;if(heardSpeech.has(key))return;heardSpeech.add(key);if(heardSpeech.size>200)heardSpeech.delete(heardSpeech.values().next().value);speechQueue.push(payload)}

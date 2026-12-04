@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {spawn,spawnSync} from 'node:child_process';
 import {once} from 'node:events';
 import {createInstallationManifest,manifestText,digest} from '../scripts/installation-manifest.mjs';
-const root=fs.mkdtempSync(path.resolve('.repair/upgrade-native-tests-'));
+const base=process.env.CLAUDIO_TEST_TMP||path.join(os.tmpdir(),'claudio-upgrade-tests');fs.mkdirSync(base,{recursive:true});const root=fs.mkdtempSync(path.join(base,'run-'));
 const helper=path.join(root,'Claudio-Upgrade-Cleanup.exe');
 const compiler=path.join(process.env.WINDIR,'Microsoft.NET/Framework64/v4.0.30319/csc.exe');
 const build=spawnSync(compiler,['/nologo','/target:winexe','/platform:x64','/out:'+helper,'/reference:System.Web.Extensions.dll','/reference:Microsoft.CSharp.dll',path.resolve('desktop/installer-upgrade/UpgradeCleanup.cs')],{windowsHide:true,encoding:'utf8'});
