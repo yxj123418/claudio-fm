@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Claudio · 歌词设置</title><link rel="stylesheet" href="/edge-tokens.css?v=3"><link rel="stylesheet" href="/lyric-style.css?v=1"><link rel="stylesheet" href="/desktop-lyrics-settings.css?v=1"></head>
+<body><main class="settings-card" role="dialog" aria-labelledby="settings-title"><header><div><h1 id="settings-title">桌面歌词设置</h1><p>就在歌词旁调整，不用切换模块</p></div><button id="lyric-settings-close" type="button" aria-label="关闭歌词设置" title="关闭设置（Esc）">×</button></header><div class="settings-body"><section class="display-options" aria-label="歌词显示方式"><label for="lyric-settings-orientation">歌词方向<select id="lyric-settings-orientation"><option value="horizontal">横向显示</option><option value="vertical">竖向显示</option></select></label><label for="lyric-settings-frameless">歌词背景<select id="lyric-settings-frameless"><option value="framed">磨砂背景</option><option value="frameless">透明无框</option></select></label></section>
+  <div class="lyric-preview-surface"><div id="lyric-style-preview">让每一句歌词，都有自己的颜色</div><span>桌面歌词实时预览</span></div>
+  <div id="lyric-style-presets" class="lyric-presets" role="group" aria-label="歌词配色预设"></div>
+  <div class="field"><label for="lyric-color-mode">文字填色</label><select id="lyric-color-mode"><option value="solid">自定义纯色</option><option value="gradient">双色渐变</option></select></div>
+  <div id="lyric-solid-fields"><label class="lyric-color-field" for="lyric-solid-color"><span>文字颜色</span><output id="lyric-solid-color-value"></output><input id="lyric-solid-color" type="color" value="#ffffff"></label></div>
+  <div id="lyric-gradient-fields" hidden>
+   <label class="lyric-color-field" for="lyric-gradient-start"><span>渐变起点</span><output id="lyric-gradient-start-value"></output><input id="lyric-gradient-start" type="color" value="#67e8f9"></label>
+   <label class="lyric-color-field" for="lyric-gradient-end"><span>渐变终点</span><output id="lyric-gradient-end-value"></output><input id="lyric-gradient-end" type="color" value="#c4b5fd"></label>
+   <label class="lyric-range-field" for="lyric-gradient-angle"><span>渐变方向</span><output id="lyric-angle-value"></output><input id="lyric-gradient-angle" type="range" min="0" max="360" step="1" value="90"></label>
+  </div>
+  <label class="lyric-color-field" for="lyric-stroke-color"><span>描边颜色</span><output id="lyric-stroke-color-value"></output><input id="lyric-stroke-color" type="color" value="#10131b"></label>
+  <label class="lyric-range-field" for="lyric-stroke-width"><span>描边粗细</span><output id="lyric-stroke-value"></output><input id="lyric-stroke-width" type="range" min="0" max="1.5" step="0.25" value="0.5"></label>
+  <label class="lyric-range-field" for="lyric-font-size"><span>桌面歌词字号</span><output id="lyric-size-value"></output><input id="lyric-font-size" type="range" min="12" max="24" step="1" value="14"></label>
+  <label class="library-check"><input id="lyric-shadow" type="checkbox" checked>柔和阴影（浅色壁纸更清楚）</label>
+  <label class="library-check"><input id="lyric-auto-width" type="checkbox" checked>长句自动延长，超出屏幕时换行</label><p class="hint">拖动歌词条右下角可自由调整大小，双击该角恢复默认大小。</p><div class="lyric-style-footer"><span class="hint" role="status">外观设置即时生效</span><button id="lyric-style-reset" class="text-btn" type="button">恢复默认</button></div>
+</div><footer><span id="lyric-settings-status" role="status" aria-live="polite">即时生效 · 自动保存到本机</span><button id="lyric-settings-done" type="button">完成</button></footer></main><script type="module" src="/desktop-lyrics-settings.js?v=1"></script></body></html>

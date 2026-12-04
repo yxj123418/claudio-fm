@@ -1,0 +1,15 @@
+:root {
+  color-scheme: dark;
+  --ink-950:#0c0d12; --ink-900:#12141c; --paper:#f3f5fa;
+  --color-cyan:#5dd9ce; --cyan:var(--color-cyan); --color-green:#32d583; --color-amber:#f5b942; --color-blue:#58a6ff; --color-violet:#a78bfa; --color-slate:#94a3b8;
+  --hud-bg:rgba(12,13,18,.90); --hud-bg-solid:var(--ink-950); --hud-surface:rgba(255,255,255,.055);
+  --hud-border:rgba(255,255,255,.10); --hud-border-hi:rgba(255,255,255,.18);
+  --text:var(--paper); --muted:#a3abc0; --dim:#727c94; --green:var(--color-green); --amber:var(--color-amber); --blue:var(--color-blue); --violet:var(--color-violet); --slate:var(--color-slate);
+  --danger:#ff8b99; --focus:var(--blue); --font-ui:-apple-system,BlinkMacSystemFont,'SF Pro Text','PingFang SC','Segoe UI','Microsoft YaHei UI',sans-serif; --font-mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+  --spring:cubic-bezier(.22,1,.36,1); --radius-card:20px; --radius-control:10px; --radius-pill:999px;
+  --card-shadow:0 28px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  --rail-width:54px; --hud-gap:14px; --card-padding:18px; --blur:26px;
+}
+
+/* Hide scroll chrome only: wheel, touch and keyboard scrolling stay available. */
+*{scrollbar-width:none}*::-webkit-scrollbar{display:none;width:0;height:0}

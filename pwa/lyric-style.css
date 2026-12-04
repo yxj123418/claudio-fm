@@ -1,0 +1,6 @@
+/* Separate outline and fill layers keep thick strokes from swallowing the gradient. */
+.lyric-custom{position:relative;isolation:isolate;padding:2px 4px;color:var(--lyric-color,#fff)!important;text-shadow:none!important;filter:var(--lyric-shadow,none)}
+.lyric-custom::before{content:attr(data-lyric-text) / "";position:absolute;inset:2px 4px;z-index:0;overflow:visible;text-overflow:clip;white-space:inherit;pointer-events:none;color:var(--lyric-stroke-color,#10131b);-webkit-text-fill-color:var(--lyric-stroke-color,#10131b);-webkit-text-stroke:calc(var(--lyric-stroke-width,1px) * 2) var(--lyric-stroke-color,#10131b);font:inherit;line-height:inherit}
+.lyric-custom>.lyric-fill{position:relative;display:block;z-index:1;overflow:hidden;text-overflow:ellipsis;white-space:inherit;color:var(--lyric-color,#fff);-webkit-text-fill-color:var(--lyric-color,#fff);-webkit-text-stroke:0;background-image:none}
+.lyric-custom[data-lyric-mode=gradient]>.lyric-fill{background-image:linear-gradient(var(--lyric-gradient-angle,90deg),var(--lyric-gradient-start,#67e8f9),var(--lyric-gradient-end,#c4b5fd));background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.lyric-custom.lyric-custom-sized{font-size:var(--lyric-font-size,14px)!important;line-height:1.3}

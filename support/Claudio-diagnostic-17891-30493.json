@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "timestamp": "2026-11-29T15:16:29.336Z",
+  "privacy": {
+    "credentialsIncluded": false,
+    "chatHistoryRead": false,
+    "userProfileModified": false,
+    "paidAiTestRequested": false
+  },
+  "runtime": {
+    "platform": "win32",
+    "arch": "x64",
+    "electron": "45.5.0",
+    "node": "24.22.3"
+  },
+  "checks": {
+    "isolation": {
+      "status": "passed",
+      "cacheEntriesBefore": 0
+    },
+    "aiNetwork": {
+      "status": "reachable",
+      "httpStatus": 401,
+      "provesAuthentication": false
+    },
+    "speechDirectNetwork": {
+      "status": "failed",
+      "code": "timeout"
+    },
+    "speechConfiguredNetwork": {
+      "status": "reachable",
+      "httpStatus": 404,
+      "provesAuthentication": false
+    },
+    "musicSearch": {
+      "status": "passed",
+      "returnedTracks": 1
+    },
+    "musicAudio": {
+      "status": "passed",
+      "httpStatus": 206,
+      "bytes": 4096
+    },
+    "aiTools": {
+      "status": "not_tested",
+      "reason": "requires_user_consent_for_api_usage"
+    }
+  },
+  "isolation": {
+    "freshConfig": true,
+    "freshMusicCache": true
+  },
+  "configuration": {
+    "fileExists": true,
+    "channel": "official",
+    "hasAiKey": true,
+    "hasModel": true,
+    "aiEndpointKind": "official",
+    "hasMusicLogin": true,
+    "hasSpeechKey": true,
+    "hasSpeechProxy": true,
+    "speechProxyKind": "local",
+    "environmentOverrideNames": [
+      "CLAUDIO_EXE"
+    ],
+    "proxyEnvironmentPresent": false
+  },
+  "installed": {
+    "version": "0.2.62",
+    "archiveSha256": "e33a6ca34d1c0df130fc4d96ddda755e02772a2232d2f75713decf1943dfa2f2"
+  },
+  "limitations": [
+    "A reachable endpoint does not prove valid credentials, quota or tool support.",
+    "Anonymous public-song playback does not prove account-specific or paid-song permissions.",
+    "This diagnostic does not test Fish synthesis or collect its API key.",
+    "A local pass is not verification of a different user computer."
+  ]
+}

@@ -1,0 +1,26 @@
+const path=require('node:path');
+const {pathToFileURL}=require('node:url');
+exports.testRadioIntros=async function({get,post,check,wait,js,capture}) {
+  const {app}=require('electron');
+  const {state}=await import(pathToFileURL(path.join(app.getAppPath(),'server/state.js')).href);
+  const reply=await post('/api/chat',{message:'播放《Radio Summary》'});
+  check('真实点歌先核实曲目，再得到歌词内容摘要',reply.decision.say.includes('告别和重新出发')&&reply.decision.say.includes('Radio Summary')&&reply.decision.say.includes('Fixture'));
+  check('点歌语音、聊天与已确认待播曲目一致',reply.speech?.text===reply.message.text&&reply.speech?.pendingTrack?.title==='Radio Summary');
+  await wait("document.getElementById('track-title').textContent==='Radio Summary' && !document.getElementById('music-audio').paused");
+  let calls=await(await fetch(process.env.CLAUDIO_TEST_SERVICES)).json();
+  check('实际AI请求包含对应歌词而不只是歌名',calls.radioRequests>0&&calls.lastRadioBrief.brief.lyricEvidence.includes('带着期待重新出发'));
+  check('实际TTS合成文本包含歌曲摘要',calls.lastTtsText===reply.message.text);
+  state.setQueue([{id:'local:Fixture - Radio Followup.wav',title:'Radio Followup',artist:'Fixture',album:'本地音乐库',source:'local',durationSec:90,url:'/music/Fixture%20-%20Radio%20Followup.wav'}]);
+  const before=(await get('/api/now')).nowPlaying.id;
+  const peek=await get('/api/next?peek=1');
+  check('已有队列同样自动准备摘要且不提前切歌',peek.nextTrack.introSay.includes('告别和重新出发')&&(await get('/api/now')).nowPlaying.id===before);
+  const announced=await post('/api/announce-next',{}),duplicate=await post('/api/announce-next',{});
+  check('尾奏播报一次并显示完整摘要',announced.announced&&announced.message.text===peek.nextTrack.introSay&&!duplicate.announced);
+  const count=(await get('/api/now')).messages.filter(m=>m.text===peek.nextTrack.introSay).length;
+  await post('/api/next',{});
+  await wait("document.getElementById('track-title').textContent==='Radio Followup' && !document.getElementById('music-audio').paused");
+  check('切入下一首不重复发送刚刚的摘要',(await get('/api/now')).messages.filter(m=>m.text===peek.nextTrack.introSay).length===count);
+  await js("document.querySelector('[data-panel=chat]').click()");
+  await wait("document.getElementById('chat-log').textContent.includes('告别和重新出发')");
+  await capture('radio-content-summary.png');
+};

@@ -1,0 +1,98 @@
+{
+  "name": "claudio",
+  "version": "0.2.65",
+  "description": "个人 AI 电台 · Claudio — 读懂听歌习惯 → 规划声音 → 像 DJ 那样播报",
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:music-live": "node scripts/verify-music.mjs",
+    "desktop": "electron .",
+    "desktop:pack": "electron-builder --win --x64 --dir",
+    "desktop:build": "node scripts/release-desktop.mjs",
+    "test:desktop": "node scripts/test-desktop.mjs",
+    "test:music-bundled": "node scripts/verify-bundled-music.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  },
+  "productName": "Claudio",
+  "build": {
+    "appId": "com.claudio.radio",
+    "productName": "Claudio",
+    "copyright": "Copyright © 2026 Claudio contributors",
+    "asar": true,
+    "directories": {
+      "output": "desktop-build"
+    },
+    "files": [
+      "package.json",
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "desktop/assets/**",
+      "server/**",
+      "pwa/**",
+      "prompts/**",
+      "THIRD-PARTY-NOTICES.md",
+      "DESKTOP.md",
+      "AGENT-BEHAVIOR.md",
+      "desktop/third-party/**",
+      "!pwa/vendor/**",
+      "MEMORY-ALBUM-STORAGE.md",
+      "UI-DESIGN.md",
+      "desktop/widget.cjs",
+      "desktop/lyrics-preload.cjs",
+      "RADIO-PRESENTATION.md",
+      "desktop/volume-shortcuts.cjs",
+      "ONBOARDING.md",
+      "LATENCY.md",
+      "HOVER-STABILITY.md",
+      "!pwa/stardust-shaders.js",
+      "!pwa/orbit-scene.js",
+      "!pwa/orbit-shaders.js",
+      "INTENT-ROUTING.md",
+      "!server/adapters/audius.js",
+      "TOOLS.md",
+      "RADIO-PLAYBACK.md",
+      "REACT-REFACTOR.md"
+    ],
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "desktop/assets/claudio.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "Claudio.exe"
+    },
+    "extraFiles": [
+      {
+        "from": "support",
+        "to": "support",
+        "filter": [
+          "Run-Claudio-Diagnostics.cmd",
+          "claudio-user-diagnostic.cjs",
+          "README.md"
+        ]
+      }
+    ]
+  },
+  "overrides": {
+    "minimatch@>=7.0.0 <11.0.1": "11.0.9",
+    "basic-ftp": "6.2.6"
+  },
+  "dependencies": {
+    "@neteasecloudmusicapienhanced/api": "4.41.1",
+    "undici": "7.30.2"
+  }
+}

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN" data-ui="edge-hud" data-theme="dark">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0d12"><title>Claudio · 悬浮插件</title><link rel="manifest" href="/manifest.json"><link rel="stylesheet" href="/edge-tokens.css?v=3"><link rel="stylesheet" href="/edge-hud.css?v=3"><link rel="stylesheet" href="/lyric-style.css?v=1"><link rel="stylesheet" href="/stage-visual.css?v=1"></head>
+<body data-panel="player">
+<div id="desktop" class="desktop">
+  <div class="sr-only" aria-live="polite"><span id="ws-badge">连接中</span><time id="mb-clock"></time></div>
+  <main class="hud-anchor" id="hud-anchor">
+    <canvas id="burst-canvas" aria-hidden="true" hidden></canvas>
+    <nav id="edge-pill" class="edge-pill" aria-label="电台功能"><div class="pill-grip" title="拖动悬浮插件" aria-label="拖动悬浮插件"><span></span><span></span></div><button class="pill-item active" data-panel="player"  type="button" aria-label="播放" aria-controls="panel-player" aria-expanded="true" style="--slot:var(--green)"><span class="ring-wrap"><svg class="ring-svg" viewBox="0 0 38 38">
+              <circle class="ring-track" cx="19" cy="19" r="16"/>
+              <circle id="ring-play" class="ring-val" cx="19" cy="19" r="16" stroke="#32d583" stroke-dasharray="100.53" stroke-dashoffset="100.53"/>
+            </svg>
+            <span class="ring-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#32d583" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </span></span><span class="pill-label">播放</span><span class="pill-metric" id="metric-player" aria-hidden="true">0%</span></button>
+<button class="pill-item" id="open-volume" data-panel="volume" type="button" aria-label="音量" aria-controls="panel-volume" aria-expanded="false" title="音量：滚轮调节，Ctrl + Alt + ↑ / ↓" style="--slot:var(--cyan)"><span class="ring-wrap"><svg class="ring-svg" viewBox="0 0 38 38"><circle class="ring-track" cx="19" cy="19" r="16"/><circle id="ring-volume" class="ring-val" cx="19" cy="19" r="16" stroke="currentColor" stroke-dasharray="100.53" stroke-dashoffset="25.13"/></svg><span class="ring-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4Z"/><path class="volume-waves" d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="volume-muted-mark" d="m16 9 5 6m0-6-5 6" hidden/></svg></span></span><span class="pill-label">音量</span><span class="pill-metric" id="metric-volume" aria-hidden="true">75%</span></button>
+<button class="pill-item" data-panel="chat"  type="button" aria-label="对话" aria-controls="panel-chat" aria-expanded="false" style="--slot:var(--amber)"><span class="ring-wrap"><svg class="ring-svg" viewBox="0 0 38 38">
+              <circle class="ring-track" cx="19" cy="19" r="16"/>
+              <circle id="ring-dj" class="ring-val" cx="19" cy="19" r="16" stroke="#f5b942" stroke-dasharray="100.53" stroke-dashoffset="20"/>
+            </svg>
+            <span class="ring-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f5b942" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M4.93 4.93l2.12 2.12m9.9 9.9l2.12 2.12M2 12h3m14 0h3M4.93 19.07l2.12-2.12m9.9-9.9l2.12-2.12"/></svg>
+            </span></span><span class="pill-label">对话</span><span class="pill-metric" id="metric-chat" aria-hidden="true"></span></button>
+<button class="pill-item" data-panel="visual"  type="button" aria-label="氛围" aria-controls="panel-visual" aria-expanded="false" style="--slot:var(--blue)"><span class="ring-wrap"><svg class="ring-svg" viewBox="0 0 38 38">
+              <circle class="ring-track" cx="19" cy="19" r="16"/>
+              <circle id="ring-vis" class="ring-val" cx="19" cy="19" r="16" stroke="#58a6ff" stroke-dasharray="100.53" stroke-dashoffset="68"/>
+            </svg>
+            <span class="ring-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#58a6ff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18"/><circle cx="12" cy="12" r="2.5"/></svg>
+            </span></span><span class="pill-label">氛围</span><span class="pill-metric" id="metric-visual" aria-hidden="true"></span></button>
+<button class="pill-item" data-panel="queue"  type="button" aria-label="队列" aria-controls="panel-queue" aria-expanded="false" style="--slot:var(--violet)"><span class="ring-wrap"><svg class="ring-svg" viewBox="0 0 38 38">
+              <circle class="ring-track" cx="19" cy="19" r="16"/>
+              <circle class="ring-val" cx="19" cy="19" r="16" stroke="#a78bfa" stroke-dasharray="100.53" stroke-dashoffset="42"/>
+            </svg>
+            <span class="ring-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            </span></span><span class="pill-label">队列</span><span class="pill-metric" id="metric-queue" aria-hidden="true">0首</span></button>
+<button class="pill-item" data-panel="settings" id="open-settings" type="button" aria-label="设置" aria-controls="panel-settings" aria-expanded="false" style="--slot:var(--slate)"><span class="ring-wrap"><svg class="ring-svg" viewBox="0 0 38 38">
+              <circle class="ring-track" cx="19" cy="19" r="16"/>
+              <circle class="ring-val" cx="19" cy="19" r="16" stroke="#94a3b8" stroke-dasharray="100.53" stroke-dashoffset="28"/>
+            </svg>
+            <span class="ring-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            </span></span><span class="pill-label">设置</span><span class="pill-metric" id="metric-settings" aria-hidden="true"></span></button></nav>
+    <button id="mini-toast" class="mini-toast" type="button" hidden><span id="toast-tag"></span><span id="toast-text"></span></button>
+    <section id="popout-card" class="popout-card open" aria-label="电台浮卡"><button id="card-close" class="close-card" type="button" aria-label="收起浮卡">×</button>
+      <section id="panel-player" class="card-panel active" aria-labelledby="track-title">
+        <div class="card-top"><span class="eyebrow"><i class="dot-sm green"></i>正在收听</span><span class="status-tag" id="on-air-label">连接中</span></div>
+        <h1 id="track-title">等待点歌</h1><div class="card-subline"><span id="track-artist">和 Claudio 聊聊此刻心情</span><span id="track-source">私人音乐电台</span></div>
+        <div class="metric-rows"><div class="m-row"><span class="m-label"><i class="dot-sm green"></i>当前曲目</span><div class="mini-bar"><div id="bar-track" class="mini-bar-fill green"></div></div><span id="val-track" class="m-val">0%</span></div><div class="m-row"><span class="m-label"><i class="dot-sm amber"></i>低音能量</span><div class="mini-bar"><div id="bar-bass" class="mini-bar-fill amber"></div></div><span id="val-bass" class="m-val">0%</span></div><div class="m-row"><span class="m-label"><i class="dot-sm blue"></i>输出音量</span><input id="vol-slider" class="volume" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="音量"><span id="val-vol" class="m-val">75%</span></div></div>
+        <div class="spec-header"><strong>实时频谱</strong><span id="spec-meta">32 频段 · 等待音乐</span></div><div id="spec-wrap" class="spec-wrap" role="img" aria-label="当前音频的真实实时频谱"><span id="spec-tooltip" class="spec-tooltip" hidden></span></div>
+        <div class="progress-row"><span id="time-cur">0:00</span><div class="progress-track"><div id="progress-fill"></div><input id="seek" type="range" min="0" max="1000" value="0" step="1" aria-label="歌曲播放进度"></div><span id="time-dur">0:00</span></div>
+        <p id="track-status" class="hint" role="status">等待播放</p><button id="music-start" type="button" class="text-btn" hidden>点击开始播放</button>
+        <div class="card-footer"><div class="button-row"><button id="btn-play" type="button" class="hud-btn primary-green" aria-label="播放或暂停"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button><button id="btn-next" type="button" class="hud-btn" aria-label="下一首">下一首</button><button id="btn-like" type="button" class="hud-btn" aria-pressed="false" disabled>收藏</button></div><button type="button" class="text-btn" data-open="visual">氛围窗 ↗</button></div><div class="desktop-lyric-controls" aria-label="桌面歌词快捷控制"><button id="lyrics-toggle" type="button" class="text-btn" aria-pressed="true">隐藏桌面歌词</button><button id="lyrics-orientation" type="button" class="text-btn" title="切换桌面歌词横向或竖向">歌词：横向 ⇄</button></div>
+      </section>
+      <section id="panel-chat" class="card-panel" aria-label="Claudio 对话" hidden><div class="card-top"><h2><i class="dot-sm amber"></i>Claudio</h2><div class="chat-actions"><span id="dj-state" class="status-tag">私人电台</span><button id="clear-chat" class="chat-clear" type="button" title="清空对话，保留长期记忆">清空对话</button></div></div><div id="chat-log" class="chat-log" role="log" aria-label="历史会话"></div><div class="hud-chips"><button class="chip" type="button" data-prompt="今晚有点累，陪我聊聊。">今晚有点累</button><button class="chip" type="button" data-prompt="换一首安静的">换首安静的</button><button class="chip" type="button" data-prompt="安静听歌" aria-pressed="false">安静听歌</button></div><p id="chat-feedback" class="hint" role="status"></p><form id="chat-form" class="hud-input-row"><label class="sr-only" for="chat-input">消息或歌名</label><input id="chat-input" type="text" placeholder="说句话、点首歌，或调整播放…" autocomplete="off"><button id="btn-mic" type="button" class="hud-btn mic-btn" aria-label="语音输入" title="语音输入"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0014 0v-2M12 19v3M8 22h8"/></svg></button><button type="submit" class="hud-btn primary-blue" aria-label="发送消息">发送</button></form></section>
+      <section id="panel-volume" class="card-panel volume-quick" aria-label="快捷音量" hidden>
+        <div class="card-top"><h2><i class="dot-sm cyan"></i>总音量</h2><output id="quick-volume-value" for="quick-volume-slider" aria-live="polite">75%</output></div>
+        <p class="hint">调节本插件音乐与播报音量，不改变系统音量。</p>
+        <div class="quick-volume-row"><button id="volume-down" class="hud-btn" type="button" aria-label="降低音量百分之五" title="降低 5%">−</button><input id="quick-volume-slider" type="range" min="0" max="1" step="0.01" value="0.75" aria-label="快捷音量"><button id="volume-up" class="hud-btn" type="button" aria-label="提高音量百分之五" title="提高 5%">+</button></div>
+        <section class="tts-volume-control" aria-labelledby="tts-volume-label">
+          <div class="tts-volume-heading"><label id="tts-volume-label" for="tts-volume-slider">TTS 播报音量</label><output id="tts-volume-value" for="tts-volume-slider" aria-live="polite">100%</output><button id="tts-volume-reset" class="text-btn" type="button" disabled>恢复原音量</button></div>
+          <input id="tts-volume-slider" type="range" min="0" max="3" step="0.05" value="1" aria-describedby="tts-volume-hint">
+          <div class="tts-volume-scale" aria-hidden="true"><span>静音</span><span>100%</span><span>200%</span><span>300%</span></div>
+          <p id="tts-volume-hint" class="hint">100% 为原音量；小音色可调至 150%–200%。总静音仍同时关闭音乐和播报。</p>
+        </section>
+        <div class="volume-footer"><button id="volume-mute" class="hud-btn" type="button" aria-pressed="false">静音</button><p class="hint">悬停音量图标时，也可滚轮调节。</p></div>
+        <p class="volume-shortcut-hint hint"><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>↑ / ↓</kbd> 调节 · <kbd>M</kbd> 静音</p><p id="volume-shortcut-status" class="hint" role="status">桌面后台也可使用快捷键。</p>
+      </section>
+      <section id="panel-visual" class="card-panel" aria-label="相册氛围与歌词" hidden><div class="card-top"><h2><i class="dot-sm blue"></i>氛围窗</h2><button id="visual-immersive" class="text-btn" type="button">沉浸 ↗</button></div><div class="visual-box hero-stage"><div class="clock-stage"><time id="hud-clock" class="saver-clock"></time><div class="clock-calendar"><span id="clock-weekday"></span><span id="clock-date"></span></div></div><canvas id="music-terrain" role="img" aria-label="随真实音乐律动的三维粒子舞台与相册"></canvas><div id="lyrics" class="lyrics" role="region" aria-label="当前歌曲歌词"></div></div><div class="visual-meta"><span id="lyrics-status" class="hint">自动匹配</span><button id="lyrics-retry" class="text-btn" type="button" hidden>重试歌词</button></div><p id="spectrum-state" class="hint" role="status">三维舞台静止，等待音乐</p><div class="card-footer"><button id="visual-photo" type="button" class="hud-btn">选择照片</button><button type="button" data-open="player" class="hud-btn">播放控制 ↗</button></div></section>
+      <section id="panel-queue" class="card-panel" aria-label="播放队列" hidden>
+        <div class="card-top"><h2><i class="dot-sm violet"></i>播放队列</h2><span id="queue-count" class="status-tag">0 首</span></div>
+        <div class="queue-toolbar"><label class="sr-only" for="queue-sort">排序待播队列</label><select id="queue-sort" aria-label="排序待播队列" disabled><option value="">排序待播…</option><option value="title">按歌名 A → Z</option><option value="artist">按歌手 A → Z</option><option value="duration">按时长 短 → 长</option><option value="reverse">倒序排列</option></select><button id="queue-clear" type="button" class="hud-btn" disabled>清空待播</button></div>
+        <div id="queue-clear-confirm" class="queue-confirm" hidden><p>清空全部待播？当前歌曲继续播放，再次点歌后恢复续播。</p><div><button id="queue-clear-no" type="button" class="hud-btn">取消</button><button id="queue-clear-yes" type="button" class="hud-btn">确认清空</button></div></div>
+        <div id="queue-drawer" class="queue-list" aria-label="待播歌曲"></div>
+        <p id="queue-status" class="hint queue-status" role="status" aria-live="polite">↑ ↓ 调整顺序，× 移除；不影响当前歌曲。</p>
+        <div class="card-footer"><button id="queue-next" type="button" class="hud-btn">立即下一首</button><button type="button" data-open="chat" class="text-btn">点一首歌 ↗</button></div>
+      </section>
+      <section id="panel-settings" class="card-panel" aria-label="控制中心" hidden><div class="card-top"><h2><i class="dot-sm slate"></i>控制中心</h2><button id="settings-back" type="button" data-open="player" class="text-btn" aria-label="返回播放台">返回</button></div><div class="settings-scroll"><div class="system-status"><span id="network-state">正在连接…</span><span id="brain-tag"></span></div><form id="config-form" class="config-form" novalidate>
+          <section class="config-group ai-card" aria-labelledby="ai-title">
+            <div class="config-heading"><div><p class="eyebrow">核心连接</p><h2 id="ai-title">AI 对话</h2></div><span id="badge-deepseek" class="status-tag">未配置</span></div>
+            <div id="ai-channels" class="channel-picker" role="radiogroup" aria-label="AI 服务渠道">
+              <button type="button" class="channel-choice selected" data-ai-channel="official" role="radio" aria-checked="true"><span class="channel-title">DeepSeek 官方<span class="channel-tick" aria-hidden="true">✓</span></span><span class="channel-note">直连官方服务</span></button>
+              <button type="button" class="channel-choice" data-ai-channel="custom" role="radio" aria-checked="false"><span class="channel-title">自定义渠道<span class="channel-tick" aria-hidden="true">✓</span></span><span class="channel-note">OpenAI 兼容接口</span></button>
+            </div>
+            <div class="field"><div class="field-label"><label for="cfg-ds-key">API 密钥</label><a id="ds-key-link" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">获取密钥 ↗</a></div><input id="cfg-ds-key" type="password" placeholder="粘贴当前渠道的 API 密钥" autocomplete="new-password" spellcheck="false"/><p id="ds-key-hint" class="hint">密钥仅保存在本机，不在界面回显。</p></div>
+            <details id="ds-advanced" class="advanced">
+              <summary><span>地址与模型</span><span id="ds-model-summary" class="summary-value">deepseek-flash</span><span class="chevron" aria-hidden="true"></span></summary>
+              <div class="advanced-body">
+                <div class="field"><label for="cfg-ds-base">API 接口地址</label><input id="cfg-ds-base" type="url" placeholder="https://example.com/v1" spellcheck="false"/><p id="ds-base-hint" class="hint">官方地址无需修改。</p></div>
+                <div class="field"><label for="cfg-ds-model">模型 ID</label><input id="cfg-ds-model" type="text" placeholder="deepseek-flash" spellcheck="false"/><p class="hint">填写渠道实际提供的模型标识，不是显示名称。</p></div>
+                <button id="ds-reset" type="button" class="text-btn">恢复官方默认参数</button>
+              </div>
+            </details>
+            <div class="service-test"><button id="test-ai" type="button" class="hud-btn">保存并测试连接</button><span id="test-ai-state" class="hint" role="status"></span></div>
+            <p id="ds-channel-hint" class="hint channel-security">官方与自定义渠道分别保存配置，切换不会共用密钥。</p>
+          </section>
+
+          <p class="group-label">音乐与声音</p>
+          <details class="config-group config-accordion" name="settings-options" id="settings-music">
+            <summary><span class="config-title">音乐音源<span class="config-note">网易云接口已内置，无需安装或填地址</span></span><span id="badge-ncm" class="status-tag">已内置</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="config-body">
+              <div class="field"><label for="cfg-music-provider">播放来源</label><select id="cfg-music-provider"><option value="netease">内置网易云音乐</option></select></div>
+              <p class="hint">本地音频优先。仅播放账号有权限的完整音轨，不以试听或其他歌曲冒充。</p>
+              <div id="ncm-fields"><div class="music-account"><span id="ncm-account-state" class="hint">可匿名使用；账号歌曲可扫码登录</span><button id="music-login" type="button" class="hud-btn">扫码登录</button></div><div id="music-qr" hidden><img id="music-qr-image" alt="网易云登录二维码"/><p id="music-qr-status" class="hint"></p></div><details class="advanced"><summary>已有登录凭据（可选）<span class="chevron" aria-hidden="true"></span></summary><div class="advanced-body field"><label for="cfg-ncm-cookie">登录凭据</label><input id="cfg-ncm-cookie" type="password" placeholder="无需填写，扫码即可；留空保留已有登录" autocomplete="new-password"/></div></details></div>
+            </div>
+          </details>
+          <details class="config-group config-accordion" name="settings-options" id="settings-voice">
+            <summary><span class="config-title">电台人声<span class="config-note">Fish Audio 语音播报</span></span><span id="badge-fish" class="status-tag">未配置</span><span class="chevron" aria-hidden="true"></span></summary>
+            <div class="config-body">
+              <div class="field"><div class="field-label"><label for="cfg-fish-key">API 密钥</label><a href="https://docs.fish.audio/developer-guide/getting-started/api-key" target="_blank" rel="noopener noreferrer">获取密钥 ↗</a></div><input id="cfg-fish-key" type="password" placeholder="留空保持不变" autocomplete="new-password"/></div>
+              <details class="advanced"><summary><span>音色与模型（可选）</span><span class="chevron" aria-hidden="true"></span></summary><div class="advanced-body"><div class="field"><label for="cfg-fish-ref">音色标识</label><input id="cfg-fish-ref" type="text" placeholder="填写喜欢的音色 ID"/></div><div class="field"><label for="cfg-fish-model">语音模型</label><input id="cfg-fish-model" type="text" value="s2.1-pro-free" placeholder="s2.1-pro-free"/></div></div></details>
+              <div class="field"><label for="cfg-fish-proxy">语音 API 代理（可选）</label><input id="cfg-fish-proxy" type="url" placeholder="http://127.0.0.1:端口" aria-describedby="fish-proxy-help" autocomplete="off" spellcheck="false"/><p id="fish-proxy-help" class="hint">留空直连；仅用于 Fish 在线服务，不修改系统或其他服务的代理。</p></div><label class="library-check"><input id="cfg-fish-local-fallback" type="checkbox"/>在线失败时使用本机中文朗读（声音不同，默认关闭）</label><div class="service-test"><button id="test-tts" type="button" class="hud-btn">保存并试听</button><button type="button" class="text-btn" data-open="volume">调节播报音量</button><span id="test-tts-state" class="hint" role="status"></span></div><p class="hint">默认 S2.1 Pro Free。麦克风优先使用 Windows 中文本地识别；在线识别与人声播报沿用此密钥，按服务计费。</p>
+            </div>
+          </details>
+
+          <p class="group-label">使用偏好</p>
+
+          <details class="config-group config-accordion" name="settings-options" id="settings-personal"><summary><span class="config-title">人格与音乐偏好<span class="config-note">你的表达设定 · 电台负责执行</span></span><span class="chevron" aria-hidden="true"></span></summary><div class="config-body"><section class="profile-card" aria-labelledby="profile-title"><h3 class="section-label" id="profile-title">我的听歌档案</h3><p id="profile-status" class="hint" role="status">正在读取档案…</p><dl id="profile-summary" class="profile-summary"></dl><p class="hint">通过聊天了解你，自动保存在本机。重新建档前会备份旧文件，不改动自定义人格、记忆与历史。</p><div class="profile-actions"><button id="profile-start" class="hud-btn" type="button" disabled>重新建档</button><button id="profile-skip" class="text-btn" type="button" hidden>先跳过</button></div></section><div class="field"><label for="persona-editor">自定义人格</label><textarea id="persona-editor" class="taste-editor" maxlength="4000" disabled placeholder="自由设置称呼、语气和表达方式。留空则不附加人格。"></textarea><p class="hint">内置只保留电台身份；人格不改变播放权限、真实信息与安全边界。</p></div><div class="preference-save"><span id="persona-msg" class="hint" role="status">留空即不使用人格，不影响记忆与历史。</span><button id="btn-save-persona" class="hud-btn" type="button" disabled>保存人格</button></div><div class="field"><label for="taste-editor">我的音乐品味</label><textarea id="taste-editor" class="taste-editor" placeholder="写下喜欢的风格、歌手，以及不想听的音乐…"></textarea></div><div class="preference-save"><span id="taste-msg" class="hint">偏好单独保存到本机。</span><button id="btn-save-taste" class="hud-btn" type="button">保存偏好</button></div><h3 class="section-label">今日声音节律</h3><div id="plan-list" class="plan-list">展开后加载</div></div></details>
+
+          <p class="group-label">相册与存储</p>
+          <details class="config-group config-accordion library-section" name="settings-options" id="settings-album"><summary><span class="config-title">相册与动效<span class="config-note">个人照片 · 顺序或随机轮播</span></span><span class="chevron" aria-hidden="true"></span></summary><div class="config-body">
+            <p class="hint">照片只用于当前三维相册动效，不上传给 AI。移出相册不会删除原图。支持 JPG、PNG，单张 20MB 内，最多 200 张。</p>
+            <div class="library-actions"><button type="button" class="hud-btn" id="album-add-files">选择照片</button><button type="button" class="hud-btn" id="album-add-folder">选择文件夹</button></div>
+            <label class="library-check"><input id="album-enabled" type="checkbox">使用我的相册（关闭后显示默认场景）</label>
+            <div class="library-grid"><label>轮播方式<select id="album-mode"><option value="ordered">顺序</option><option value="shuffle">随机不连播同一张</option></select></label><label>每张停留（秒）<input type="number" id="album-interval" min="5" max="3600" value="30"></label></div>
+            <label class="library-check"><input id="album-cycle" type="checkbox" checked>开启循环</label><label class="library-check"><input id="album-paused" type="checkbox">暂停轮播</label>
+            <p class="hint">音乐暂停、窗口隐藏或系统开启“减少动态效果”时，轮播也暂停。切图沿用同一个动效，不叠加新动画。</p>
+            <button type="button" class="hud-btn" id="album-save">保存相册设置</button><p id="album-status" class="hint" role="status"></p><div id="album-list" class="album-list"></div>
+          </div></details>
+          <details class="config-group config-accordion library-section" name="settings-options" id="settings-memory"><summary><span class="config-title">长期记忆<span class="config-note">习惯 · 偏好 · 近期状态</span></span><span class="chevron" aria-hidden="true"></span></summary><div class="config-body">
+            <p id="memory-summary" class="hint" role="status" aria-live="polite"></p><p class="hint">从你的明确表达中整理，不把每轮聊天当作记忆。习惯与偏好持续保留；近期情绪 24 小时后不再用于对话。历史对话单独保留。</p>
+            <div class="library-grid"><label>搜索记忆<input id="memory-query" type="search" placeholder="习惯、兴趣、偏好…"></label><label>记忆分类<select id="memory-type"><option value="">全部记忆</option><option value="nickname">称呼</option><option value="routine">习惯作息</option><option value="hobby">兴趣爱好</option><option value="music_like">音乐喜好</option><option value="music_dislike">音乐雷区</option><option value="companion">陪伴方式</option><option value="emotion">近期情绪</option><option value="liked_track">喜欢的歌曲</option><option value="legacy">待整理旧偏好</option></select></label></div>
+            <div class="library-actions"><button type="button" id="memory-search" class="hud-btn">查询</button><button type="button" id="memory-delete" class="hud-btn" disabled>删除选中记忆</button><button type="button" id="memory-clear" class="hud-btn">清空长期记忆</button></div>
+            <div id="memory-list" class="memory-list" role="radiogroup" aria-label="选择一条长期记忆"></div><div class="library-actions"><button type="button" id="memory-prev" class="hud-btn">上一页</button><span id="memory-page" class="hint"></span><button type="button" id="memory-next" class="hud-btn">下一页</button></div>
+          </div></details>
+          <details class="config-group config-accordion library-section" name="settings-options" id="settings-storage"><summary><span class="config-title">存储与缓存<span class="config-note">一键清理 · 会话与记忆保留</span></span><span class="chevron" aria-hidden="true"></span></summary><div class="config-body">
+            <p class="hint">保留历史会话、长期记忆、登录配置和照片原图，只清理闲置缓存。</p>
+            <div id="storage-usage" class="storage-usage" aria-live="polite">正在统计缓存…</div>
+            <button type="button" class="hud-btn cache-clear" id="cache-clear">一键清理缓存</button>
+            <p id="cache-status" class="hint" role="status" aria-live="polite"></p>
+            <p class="hint">使用中的文件会跳过。已清理的旧语音缓存无法重播，聊天文字不受影响。</p>
+            <details class="cache-options"><summary>自动清理设置</summary>
+              <label class="library-check"><input type="checkbox" id="cache-auto" checked>自动清理过期与超量缓存</label>
+              <div class="library-grid"><label>语音上限（MB）<input type="number" id="cache-tts" min="32" max="1024" value="256"></label><label>缩略图上限（MB）<input type="number" id="cache-photos" min="16" max="512" value="128"></label><label>最长闲置（天）<input type="number" id="cache-days" min="1" max="90" value="14"></label></div>
+              <button type="button" class="hud-btn" id="cache-save">保存自动清理设置</button>
+              <p class="hint">临时录音上限 32MB / 1 天。只管理缓存，不清理历史会话或长期记忆。</p>
+            </details>
+          </div></details>
+
+          <p class="group-label">可选连接</p>
+          <details class="config-group config-accordion" name="settings-options" id="settings-weather"><summary><span class="config-title">天气感知<span class="config-note">让对话参考当地天气</span></span><span id="badge-weather" class="status-tag">未配置</span><span class="chevron" aria-hidden="true"></span></summary><div class="config-body"><div class="field"><div class="field-label"><label for="cfg-weather-key">OpenWeather API 密钥</label><a href="https://openweathermap.org/appid" target="_blank" rel="noopener noreferrer">获取密钥 ↗</a></div><input id="cfg-weather-key" type="password" placeholder="留空保持不变" autocomplete="new-password"/></div><div class="field"><label for="cfg-weather-city">所在城市（英文）</label><input id="cfg-weather-city" type="text" placeholder="Shanghai"/></div></div></details>
+          <details class="config-group config-accordion" name="settings-options" id="settings-calendar"><summary><span class="config-title">日程感知<span class="config-note">连接飞书日历</span></span><span id="badge-feishu" class="status-tag">未配置</span><span class="chevron" aria-hidden="true"></span></summary><div class="config-body"><div class="field"><label for="cfg-feishu-id">应用标识</label><input id="cfg-feishu-id" type="text" placeholder="cli_…"/></div><div class="field"><label for="cfg-feishu-secret">应用密钥</label><input id="cfg-feishu-secret" type="password" placeholder="留空保持不变" autocomplete="new-password"/></div><a class="text-btn" href="https://open.feishu.cn/app?lang=zh-CN" target="_blank" rel="noopener noreferrer">飞书开发者后台 ↗</a></div></details>
+          <details class="config-group config-accordion" name="settings-options" id="settings-speaker"><summary><span class="config-title">局域网音响<span class="config-note">UPnP 推送到客厅音箱</span></span><span id="badge-upnp" class="status-tag">未开启</span><span class="chevron" aria-hidden="true"></span></summary><div class="config-body"><label class="speaker-toggle"><span>自动推送音乐</span><input id="cfg-upnp-enabled" type="checkbox"/></label><div class="field"><label for="cfg-upnp-url">音响控制接口</label><input id="cfg-upnp-url" type="url" placeholder="http://192.168.1.x:端口/AVTransport/ctrl"/></div></div></details>
+        </form>
+<details id="settings-lyric-style" class="config-group config-accordion lyric-style-settings" name="settings-options"><summary><span class="config-title">歌词外观<span class="config-note">自定义字色 · 渐变 · 描边</span></span><span class="chevron" aria-hidden="true"></span></summary><div class="config-body">
+  <div class="lyric-preview-surface"><div id="lyric-style-preview">让每一句歌词，都有自己的颜色</div><span>桌面歌词实时预览</span></div>
+  <div id="lyric-style-presets" class="lyric-presets" role="group" aria-label="歌词配色预设"></div>
+  <div class="field"><label for="lyric-color-mode">文字填色</label><select id="lyric-color-mode"><option value="solid">自定义纯色</option><option value="gradient">双色渐变</option></select></div>
+  <div id="lyric-solid-fields"><label class="lyric-color-field" for="lyric-solid-color"><span>文字颜色</span><output id="lyric-solid-color-value"></output><input id="lyric-solid-color" type="color" value="#ffffff"></label></div>
+  <div id="lyric-gradient-fields" hidden>
+   <label class="lyric-color-field" for="lyric-gradient-start"><span>渐变起点</span><output id="lyric-gradient-start-value"></output><input id="lyric-gradient-start" type="color" value="#67e8f9"></label>
+   <label class="lyric-color-field" for="lyric-gradient-end"><span>渐变终点</span><output id="lyric-gradient-end-value"></output><input id="lyric-gradient-end" type="color" value="#c4b5fd"></label>
+   <label class="lyric-range-field" for="lyric-gradient-angle"><span>渐变方向</span><output id="lyric-angle-value"></output><input id="lyric-gradient-angle" type="range" min="0" max="360" step="1" value="90"></label>
+  </div>
+  <label class="lyric-color-field" for="lyric-stroke-color"><span>描边颜色</span><output id="lyric-stroke-color-value"></output><input id="lyric-stroke-color" type="color" value="#10131b"></label>
+  <label class="lyric-range-field" for="lyric-stroke-width"><span>描边粗细</span><output id="lyric-stroke-value"></output><input id="lyric-stroke-width" type="range" min="0" max="1.5" step="0.25" value="0.5"></label>
+  <label class="lyric-range-field" for="lyric-font-size"><span>桌面歌词字号</span><output id="lyric-size-value"></output><input id="lyric-font-size" type="range" min="12" max="24" step="1" value="14"></label>
+  <label class="library-check"><input id="lyric-shadow" type="checkbox" checked>柔和阴影（浅色壁纸更清楚）</label>
+  <label class="library-check"><input id="lyric-auto-width" type="checkbox" checked>长句自动延长，超出屏幕时换行</label><p class="hint">拖动歌词条右下角可自由调整大小，双击该角恢复默认大小。</p><div class="lyric-style-footer"><span class="hint" role="status">即时生效 · 自动保存到本机</span><button id="lyric-style-reset" class="text-btn" type="button">恢复默认</button></div>
+</div></details><section class="config-group display-group"><h3>浮卡显示</h3><label class="library-check"><input id="dock-enabled" type="checkbox" checked>显示桌面歌词</label><label class="config-field" for="dock-orientation"><span>歌词方向</span><select id="dock-orientation"><option value="horizontal">横向显示</option><option value="vertical">竖向显示</option></select></label><button id="dock-reset" type="button" class="text-btn">恢复歌词条位置</button><button id="widget-hide" type="button" class="text-btn">隐藏悬浮插件</button></section></div><div class="settings-savebar"><span id="cfg-save-msg" role="status">更改仅保存在这台电脑</span><button id="cfg-save" form="config-form" type="submit" class="hud-btn primary-blue">保存设置</button></div></section>
+    </section>
+  </main>
+  <aside id="desk-lyric" class="desk-lyric" aria-label="常驻歌词条"><span class="dock-eq" aria-hidden="true"><i></i><i></i><i></i></span><div class="dl-lines"><div id="dl-main">把此刻，交给一首歌</div><div id="dl-sub">播放后自动获取歌词</div></div><div class="dl-tools"><button id="dock-style" class="dock-btn" type="button" aria-label="切换歌词条外框">无框</button><button id="dock-open" class="dock-btn" type="button" aria-label="打开歌词氛围窗">↗</button></div></aside>
+  <span id="footer-status" class="sr-only" role="status">连接中</span>
+</div><audio id="music-audio" preload="auto"></audio><script src="/radio-runtime.js?v=3" type="module"></script>
+</body></html>

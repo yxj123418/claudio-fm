@@ -1,0 +1,38 @@
+/* Original depth-stage presentation; all selectors are scoped to the existing visual box. */
+.visual-box{container-type:size;container-name:music-stage;background:#03050a}
+.visual-box .lyrics{perspective:800px;max-height:none;overflow:visible;transform-style:preserve-3d;left:6%;right:6%;bottom:auto;top:28%;text-align:center;pointer-events:none;--stage-font:clamp(16px,5cqw,25px)}
+body .visual-box .lyrics .stage-row{margin:0 auto;position:relative;max-width:100%;width:fit-content;white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.42;letter-spacing:.025em;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;color:#e5f4fa;text-wrap:balance}
+body .visual-box .lyrics .stage-row.lyric-prev{font-size:calc(var(--stage-font)*.54);opacity:.3;transform:translateY(-4px) translateZ(-45px) rotateX(12deg);filter:blur(.6px)}
+body .visual-box .lyrics .stage-row.lyric-current{font-size:calc(var(--stage-font)*var(--line-scale,1));font-weight:600;line-height:1.4;text-wrap:wrap;word-break:normal;max-height:none;opacity:1;text-shadow:0 2px 14px #020712,0 0 28px #53c9d940;transform:translateZ(12px);margin:7px auto}
+body .visual-box .lyrics .stage-row.lyric-current::after{content:attr(data-text) / "";position:absolute;inset:0;white-space:inherit;overflow-wrap:inherit;background:linear-gradient(110deg,#a2f2ea,#f4e0b0);background-clip:text;-webkit-background-clip:text;color:transparent;clip-path:inset(0 calc(100% - var(--line-progress,0%)) 0 0);text-shadow:none;pointer-events:none;transition:clip-path .18s linear}
+body .visual-box .lyrics .stage-row.lyric-next{font-size:calc(var(--stage-font)*.58);opacity:.38;transform:translateY(4px) translateZ(-32px) rotateX(-10deg);filter:blur(.4px)}
+.visual-box .lyrics[data-state=synced][data-enter=true] .lyric-current{animation:stage-line-arrive .6s cubic-bezier(.2,.8,.2,1) both}
+.visual-box .lyric-note{font-size:11px;opacity:.52;line-height:1.5}
+.visual-box .lyrics-plain{font-size:var(--stage-font);max-height:35cqh;overflow:auto;pointer-events:auto}
+body.immersive .visual-box .lyrics{left:6%;right:6%;--stage-font:clamp(22px,3.3cqw,54px);top:28%;bottom:auto}
+@container music-stage (min-width:680px) and (min-aspect-ratio:1.35){
+ body.immersive .visual-box .lyrics{left:8%;right:8%;--stage-font:clamp(22px,3.3cqw,52px)}
+}
+@container music-stage (max-aspect-ratio:.75){
+ .visual-box .lyrics{top:30%;--stage-font:clamp(16px,4.5cqw,28px)}
+}
+@keyframes stage-line-arrive{from{opacity:.1;transform:translateY(16px) translateZ(-40px) rotateX(-12deg);filter:blur(3px)}to{opacity:1;transform:translateY(0) translateZ(12px) rotateX(0);filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){body .visual-box .lyrics .stage-row{transition:none!important;animation:none!important;transform:none!important;filter:none!important}}
+
+.visual-box .stage-gpu-lyrics .lyric-current{visibility:hidden!important;transform:none!important;animation:none!important;filter:none!important}
+.visual-box .stage-gpu-lyrics .lyric-current::after{display:none}
+
+/* The GPU owns the current line. Hide every old fill/stroke without removing layout; the canvas carries the current accessible lyric. */
+.visual-box .stage-gpu-lyrics .lyric-current *,
+.visual-box .stage-gpu-lyrics .lyric-current::before,
+.visual-box .stage-gpu-lyrics .lyric-current::after{visibility:hidden!important}
+
+/* Adjacent lines are only the non-WebGL fallback; the GPU draws the middle and
+   enlarged near-camera layer from one mask, never from duplicate DOM lettering. */
+.visual-box .stage-gpu-lyrics .lyric-prev,
+.visual-box .stage-gpu-lyrics .lyric-next{visibility:hidden!important}
+
+/* The clock is an overlay on the same fullscreen scene, never a reserved black band. */
+body.immersive .visual-box .clock-stage{background:transparent;pointer-events:none}
+body.immersive .visual-box{background:#101a25}
+body.immersive .visual-box #music-terrain{inset:0;width:100%;height:100%}

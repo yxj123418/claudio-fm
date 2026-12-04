@@ -1,0 +1,20 @@
+const {contextBridge,ipcRenderer}=require('electron');
+contextBridge.exposeInMainWorld('claudioDesktop',{
+  setImmersive:on=>ipcRenderer.invoke('widget:immersive',Boolean(on)),
+  setPanel:(name,options)=>ipcRenderer.invoke('widget:panel',name,{focus:options?.focus!==false}),
+  volumeShortcutStatus:()=>ipcRenderer.invoke('volume:shortcuts'),
+  widgetState:()=>ipcRenderer.invoke('widget:state'),
+  entryBurst:()=>ipcRenderer.invoke('widget:entry-burst'),
+  hover:hover=>ipcRenderer.send('widget:hover',Boolean(hover)),
+  passthrough:ignore=>ipcRenderer.send('widget:passthrough',Boolean(ignore)),
+  updateLyrics:data=>ipcRenderer.send('widget:lyrics',data),
+  resetLyrics:()=>ipcRenderer.send('widget:lyrics-reset'),
+  onWidgetLayout:callback=>{const listener=(_event,data)=>callback(data);ipcRenderer.on('widget:layout',listener);return ()=>ipcRenderer.removeListener('widget:layout',listener)},
+  onLyricsVisibility:callback=>{const listener=(_event,value)=>callback(value);ipcRenderer.on('widget:lyrics-visibility',listener);return ()=>ipcRenderer.removeListener('widget:lyrics-visibility',listener)},
+  onLyricsAppearance:callback=>{const listener=(_event,value)=>callback(value);ipcRenderer.on('widget:lyrics-appearance',listener);return ()=>ipcRenderer.removeListener('widget:lyrics-appearance',listener)},
+  onLyricsStyle:callback=>{const listener=(_event,value)=>callback(value);ipcRenderer.on('widget:lyrics-style',listener);return ()=>ipcRenderer.removeListener('widget:lyrics-style',listener)},
+  minimize:()=>ipcRenderer.send('window:minimize'),
+  hide:()=>ipcRenderer.send('window:hide'),
+  nowPlaying:title=>ipcRenderer.send('player:title',String(title).slice(0,140)),
+  onAction:callback=>{const listener=(_event,action)=>callback(action);ipcRenderer.on('player:action',listener);return ()=>ipcRenderer.removeListener('player:action',listener)},
+});

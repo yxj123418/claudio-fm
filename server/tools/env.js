@@ -1,0 +1,1 @@
+export const envTool={name:'get_env_snapshot',effect:'read',description:'只读内存中的环境快照、用户时区和本地时段；不发起天气或日历网络请求。',timeoutMs:1000,parameters:{type:'object',properties:{timezone:{type:'string',minLength:1,maxLength:100}},additionalProperties:false},async execute({timezone},ctx){return {ok:true,data:ctx.environment(timezone)};}};

@@ -1,0 +1,9 @@
+{
+  "name": "Claudio · 个人电台",
+  "short_name": "Claudio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0d12",
+  "theme_color": "#0c0d12",
+  "description": "读懂听歌习惯 → 规划声音 → 像 DJ 那样播报"
+}

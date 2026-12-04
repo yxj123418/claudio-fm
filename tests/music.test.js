@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import os from 'node:os';import path from 'node:path';
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'claudio-music-tools-'));process.env.CLAUDIO_DATA_DIR=dir;process.env.CLAUDIO_ENV_PATH=path.join(dir,'.env');process.env.STATE_DB_PATH=path.join(dir,'state.json');
+const {config}=await import('../server/config.js');const {searchTracks,getRecommendTracks}=await import('../server/adapters/ncm.js');const {ncmClient}=await import('../server/ncm-service.js');
+const song={id:123,title:'Evening Test',name:'Evening Test',dt:182000,ar:[{name:'Test Artist'}]};
+function fixture(t,rows=[song],url='https://m1.music.126.net/music.mp3'){t.mock.method(ncmClient,'request',async name=>name==='song_url_v1'?{data:[{url,code:200}]}:{result:{songs:rows}});}
+test('空检索返回受控错误，不生成示例歌',async t=>{fixture(t,[]);await assert.rejects(searchTracks('missing',1),{code:'not_found'});});
+test('仅网易云完整音轨，验证音频后提供同源地址',async t=>{fixture(t);let range;t.mock.method(globalThis,'fetch',async(_,o)=>{range=o.headers.Range;return new Response('ID3 audio bytes',{headers:{'content-type':'audio/mpeg'}});});config.music.provider='netease';const found=await searchTracks('Evening Test',1);assert.equal(found[0].source,'ncm');assert.equal(found[0].url,'/api/music/stream/ncm/123');assert.equal(range,'bytes=0-4095');});
+test('推荐失败不提供假音源',async t=>{fixture(t,[]);await assert.rejects(getRecommendTracks({queries:['missing']}));});
+test('过滤无完整权限和试看链接',async t=>{fixture(t,[song],null);await assert.rejects(searchTracks('denied',1),{code:'permission_denied'});});
+test('已有旧provider值也不向旧供应商发请求',async t=>{fixture(t);config.music.provider='audius';const hosts=[];t.mock.method(globalThis,'fetch',async url=>{hosts.push(new URL(url).hostname);return new Response('ID3 audio',{headers:{'content-type':'audio/mpeg'}});});assert.equal((await searchTracks('fallback forbidden',1))[0].source,'ncm');assert.ok(hosts.every(h=>h.endsWith('126.net')));});
+test('HTTP200 HTML错误页不是音频',async t=>{fixture(t);t.mock.method(globalThis,'fetch',async()=>new Response('<html>error</html>',{headers:{'content-type':'text/html'}}));await assert.rejects(searchTracks('html',1));});
+test('网络全断以受控异常结束',async t=>{t.mock.method(ncmClient,'request',async()=>{throw Error('offline')});await assert.rejects(searchTracks('offline',1),{code:'tool_error'});});
+test('即使标为audio/mpeg，也拒绝非音频内容',async t=>{fixture(t);t.mock.method(globalThis,'fetch',async()=>new Response('Access denied',{headers:{'content-type':'audio/mpeg'}}));await assert.rejects(searchTracks('bad audio',1));});
+test('单字节分片仍识别MP3头',async t=>{fixture(t);t.mock.method(globalThis,'fetch',async()=>new Response(new ReadableStream({start(c){for(const b of [73,68,51,4,0,0,0,0,0,0])c.enqueue(new Uint8Array([b]));c.close();}}),{headers:{'content-type':'audio/mpeg'}}));assert.equal((await searchTracks('fragmented',1))[0].source,'ncm');});

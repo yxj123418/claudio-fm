@@ -1,0 +1,31 @@
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent!important;color:white;font-family:var(--font-ui)}
+#lyrics-widget{position:absolute;inset:5px 6px;display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.17);border-radius:17px;background:rgba(12,13,18,.86);box-shadow:0 2px 8px #0003}
+#lyrics-widget.frameless{background:rgba(0,0,0,.01);border-color:transparent;box-shadow:none}
+.lyric-drag{display:flex;align-items:center;gap:10px;min-width:0;flex:1;height:100%;-webkit-app-region:no-drag;user-select:none;cursor:move}.lyric-lines{min-width:0;flex:1}#desktop-lyric-current{font-size:13px;font-weight:650;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 4px #000,0 0 3px #000}#desktop-lyric-next{font-size:10px;line-height:1.6;color:#b8c2d9;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-shadow:0 1px 3px #000}
+.lyric-eq{height:22px;display:flex;align-items:center;gap:3px}.lyric-eq i{display:block;width:3px;height:3px;border-radius:2px;background:var(--blue)}.lyric-tools{display:flex;gap:2px;flex:none;-webkit-app-region:no-drag}.lyric-tools button{border:0;background:transparent;color:#b8c2d9;font:10px var(--font-ui);height:30px;min-width:25px;cursor:pointer;border-radius:7px}.lyric-tools button:hover{background:#ffffff18;color:white}.lyric-tools button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+/* Text has a stroke-safe inset; long lines wrap instead of losing first/last glyphs. */
+#desktop-lyric-current{font-weight:600;overflow:visible;white-space:normal;text-overflow:clip;overflow-wrap:anywhere}
+#desktop-lyric-current .lyric-fill{overflow:visible;white-space:normal;text-overflow:clip}
+.lyric-lines{padding:3px 2px;overflow-y:auto;overflow-x:hidden;max-height:100%;scrollbar-width:none}
+#lyrics-resize{position:absolute;right:0;bottom:0;width:19px;height:19px;cursor:nwse-resize;-webkit-app-region:no-drag;touch-action:none}
+#lyrics-resize:after{content:'';position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-right:1px solid #b8c2d977;border-bottom:1px solid #b8c2d977;border-radius:0 0 2px 0}
+#lyrics-widget:hover #lyrics-resize:after,.is-resizing #lyrics-resize:after{border-color:#b8c2d9}
+
+#lyrics-close{font-size:19px;line-height:1;min-width:27px}#lyrics-close:hover{color:var(--danger)}
+
+/* Vertical lyrics use real top-to-bottom typesetting, never rotate the window. */
+body[data-orientation=vertical] #lyrics-widget{flex-direction:column;gap:6px;padding:8px}
+body[data-orientation=vertical] .lyric-tools{order:-1;display:grid;grid-template-columns:repeat(2,minmax(28px,1fr));align-self:stretch;gap:0 4px}
+body[data-orientation=vertical] .lyric-tools button{height:25px}
+body[data-orientation=vertical] .lyric-drag{flex-direction:column;gap:6px;width:100%;height:auto;min-height:0;overflow:hidden}
+body[data-orientation=vertical] .lyric-eq{flex:none;height:20px}
+body[data-orientation=vertical] .lyric-lines{display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:6px;min-height:0;width:100%;height:100%;overflow:auto;flex:1;padding:3px 2px}
+body[data-orientation=vertical] #desktop-lyric-current,body[data-orientation=vertical] #desktop-lyric-next{writing-mode:vertical-rl;text-orientation:mixed;white-space:normal;overflow-wrap:anywhere;height:100%;max-height:100%;flex:none;overflow:visible;text-overflow:clip}
+body[data-orientation=vertical] #desktop-lyric-current .lyric-fill{white-space:normal;overflow:visible;text-overflow:clip}
+body[data-orientation=vertical] #desktop-lyric-next{font-size:10px;opacity:.8}
+
+/* Nonzero alpha keeps Windows hit-testing on the lyric surface, not desktop icons. */
+#lyrics-widget{-webkit-app-region:no-drag;touch-action:none;user-select:none;cursor:move}
+#lyrics-widget.is-dragging,#lyrics-widget.is-dragging *{cursor:grabbing!important}
+#lyrics-widget.is-resizing,#lyrics-widget.is-resizing *{cursor:nwse-resize!important}
+.lyric-tools button{cursor:pointer}
