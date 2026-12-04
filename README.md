@@ -4,11 +4,6 @@
 
 **有记忆、低延迟的个人情感 AI 电台 · Windows 桌面悬浮插件 & 本地 PWA**
 
-[[https://img.shields.io/badge/release-v0.2.66-2563eb?style=flat-square]](https://github.com/yxj123418/claudio-fm/releases)
-[[https://img.shields.io/badge/Electron-45.5.0-47848f?style=flat-square]](https://www.electronjs.org/)
-[[https://img.shields.io/badge/Node.js-%3E%3D22.12.0-339933?style=flat-square]](https://nodejs.org/)
-[[https://img.shields.io/badge/platform-Windows%20x64%20%7C%20PWA-0ea5e9?style=flat-square]](#快速开始)
-[[https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-64748b?style=flat-square]](#许可证与第三方声明)
 
 [核心特性](#核心特性) · [低延迟链路](#低延迟流式架构v0266) · [快速开始](#快速开始) · [服务配置](#可视化配置中心) · [目录与文档](#项目结构与架构文档) · [更新日志](#近期更新)
 
